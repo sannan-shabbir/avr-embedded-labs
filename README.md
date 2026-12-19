@@ -26,6 +26,6 @@ GitHub Actions builds everything on every push. Each program is under 200 bytes 
 The code is kept exactly as written in 2022. Looking at it again:
 
 - `int0-counter`: the counter shared with the ISR should be `volatile`, otherwise the compiler may keep it in a register in the main loop. The sense bits written (`ISC11`, `ISC10`) belong to INT1, so INT0 stays in its default low-level mode and keeps firing while the pin is held low; it should set `ISC01`/`ISC00` for edge counting.
-- `adc-range-router`: `ADC_CALC` is called before it is declared; a prototype at the top removes the compiler warning.
+- `adc-range-router`: `ADC_CALC` is called before it is declared; a prototype at the top fixes it. Newer GCC versions treat this as an error, so the Makefile builds this one file as C89 (`-std=gnu89`) to keep the 2022 code unchanged.
 - `adc-over-spi`: the ISR waits for the SPI transfer to finish, which blocks other interrupts; and `DDRB = 0xFF` after the SPI setup also turns MISO into an output.
 - Raw binary constants such as `ADCSRA = 0b10001101` work, but named bits (`(1<<ADEN)|(1<<ADIE)|...`) are easier to review.

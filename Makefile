@@ -11,8 +11,10 @@ all: $(ELF)
 
 $(OUT):
 	mkdir -p $(OUT)
+# Kept as written in 2022: ADC_CALC is used before it is declared, which newer
+# GCC versions reject unless the file is compiled as C89 (gnu89).
 $(OUT)/adc-range-router.elf: adc-range-router/main.c | $(OUT)
-	avr-gcc $(FLAGS) -o $@ $<
+	avr-gcc $(FLAGS) -std=gnu89 -o $@ $<
 $(OUT)/int0-counter.elf: int0-counter/main.cpp | $(OUT)
 	avr-g++ $(FLAGS) -o $@ $<
 $(OUT)/adc-pwm-dimmer.elf: adc-pwm-dimmer/main.c | $(OUT)
