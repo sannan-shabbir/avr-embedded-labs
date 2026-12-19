@@ -4,6 +4,8 @@ Register-level C programs I wrote for the ATmega16 in the microcontrollers labs 
 
 ![build](https://github.com/sannan-shabbir/avr-embedded-labs/actions/workflows/build.yml/badge.svg)
 
+**Status: complete (2022 coursework, archived as written).** Six programs covering the ATmega16's ADC, external and ADC interrupts, Timer0 PWM and SPI, including a two-microcontroller SPI link. All six build for the ATmega16 in CI; the original lab hardware is not part of this repository.
+
 | Folder | What it does | Peripherals |
 |---|---|---|
 | `adc-range-router` | Reads ADC channel 0 (8-bit, left-adjusted) and routes the value to port B, C or D depending on whether it is below 99, below 199 or above. | ADC, GPIO |
@@ -21,7 +23,7 @@ make            # builds all six programs for the ATmega16 into build/
 
 GitHub Actions builds everything on every push. Each program is under 200 bytes of flash.
 
-## What I would change today
+## Code review, 2026
 
 The code is kept exactly as written in 2022. Looking at it again:
 
